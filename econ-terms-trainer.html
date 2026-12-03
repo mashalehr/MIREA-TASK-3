@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business English Terms — тренажёр к КМ 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Carlito:wght@400;700&display=swap">
+<style>
+:root{--choc:#4A342A;--beige:#F3ECDD;--khaki:#8A7A55;--rose:#D9A7A0;--rose-l:#F4DEDA;--ok:#5E7F4F;--ok-l:#E3EDD9;--bad:#A9473E;--bad-l:#F6DCD8;--card:#FFFDF8;--line:#E2D6BF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--beige);color:var(--choc);font-family:Carlito,Calibri,"Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.45}
+h1,h2,h3,.serif{font-family:Lora,Georgia,"Times New Roman",serif}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+header h1{font-size:1.45rem;margin:0 0 2px}
+header p{margin:0;color:var(--khaki);font-size:.95rem}
+.progress{margin:14px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px;display:flex}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--khaki);margin-top:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--khaki);background:transparent;color:var(--choc);border-radius:20px;padding:5px 11px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--choc);color:var(--beige);border-color:var(--choc)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0 18px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:var(--choc);cursor:pointer}
+.mode b{display:block;font-family:Lora,Georgia,serif;font-size:1rem}
+.mode small{color:var(--khaki);font-size:.8rem}
+.mode.on{border-color:var(--choc);box-shadow:0 0 0 2px var(--choc) inset}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:260px}
+.meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--khaki);margin-bottom:10px;gap:8px}
+.flip{perspective:1200px;cursor:pointer;margin-bottom:14px}
+.flip-in{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:260px}
+.flip.turned .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.front{background:var(--choc);color:var(--beige);align-items:center;text-align:center}
+.front .term{font-family:Lora,Georgia,serif;font-size:1.9rem;line-height:1.2}
+.front .hint{margin-top:14px;font-size:.85rem;opacity:.7}
+.back{background:#fff;border:2px solid var(--choc);transform:rotateY(180deg);justify-content:flex-start}
+.full{font-family:Lora,Georgia,serif;font-style:italic;margin-bottom:4px}
+.ru{font-size:1.25rem;font-weight:bold;color:var(--bad)}
+.def{font-family:Lora,Georgia,serif;margin:8px 0}
+.expl{background:var(--rose-l);border-radius:10px;padding:8px 10px;font-size:.93rem}
+.kw{background:#F7E7B5;border-radius:4px;padding:0 2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:120px;border:none;border-radius:12px;padding:12px;font:inherit;font-weight:bold;cursor:pointer}
+.b-ok{background:var(--ok);color:#fff}.b-bad{background:var(--bad);color:#fff}
+.b-main{background:var(--choc);color:var(--beige)}.b-soft{background:var(--line);color:var(--choc)}
+.q{font-family:Lora,Georgia,serif;font-size:1.1rem;margin:0 0 14px}
+.q.term{font-size:1.6rem;text-align:center}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;color:var(--choc);cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}
+.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+input[type=text],textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--khaki);border-radius:12px;background:#fff;color:var(--choc)}
+textarea{min-height:90px;resize:vertical}
+.fb{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.95rem}
+.fb.ok{background:var(--ok-l)}.fb.bad{background:var(--bad-l)}
+.gap{display:inline-block;min-width:80px;border-bottom:2px solid var(--choc)}
+.row{display:flex;gap:8px;margin-top:10px}
+.exam-item{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.exam-item:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.score{font-family:Lora,Georgia,serif;font-size:1.3rem}
+.list-sec h3{margin:16px 0 6px;font-size:1rem;color:var(--khaki);letter-spacing:.04em}
+.li{padding:8px 0;border-bottom:1px solid var(--line)}
+.li b{font-family:Lora,Georgia,serif}
+.box-badge{float:right;font-size:.75rem;color:var(--khaki)}
+.done{text-align:center;padding:30px 10px}
+.small{font-size:.85rem;color:var(--khaki)}
+.reset{background:none;border:none;color:var(--khaki);text-decoration:underline;font:inherit;font-size:.82rem;cursor:pointer;padding:0}
+@media(max-width:480px){.front .term{font-size:1.5rem}.flip-in{min-height:320px}
+ .modes{grid-template-columns:repeat(2,1fr);gap:6px}.mode{padding:8px 10px}.mode small{display:none}.mode b{font-size:.92rem}
+ .chip{font-size:.8rem;padding:4px 9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Business English Terms</h1>
+  <p>Тренажёр к КМ 2 · 100 определений · учим давать определения на английском</p>
+</header>
+
+<div class="progress">
+  <div style="display:flex;justify-content:space-between;align-items:baseline">
+    <b id="pText">Прогресс</b>
+    <button class="reset" id="resetBtn">сбросить прогресс</button>
+  </div>
+  <div class="bar" id="pBar"></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--ok)"></i>выучено</span>
+    <span><i class="dot" style="background:var(--khaki)"></i>в процессе</span>
+    <span><i class="dot" style="background:var(--rose)"></i>трудные</span>
+    <span><i class="dot" style="background:var(--line)"></i>ещё не видели</span>
+  </div>
+</div>
+
+<div class="chips" id="chips"></div>
+<div class="modes" id="modes"></div>
+<div class="panel" id="panel"></div>
+</div>
+
+<script>
+const SECTIONS=["Company Structure","Management Verbs","Business & Economy","Business Travel","Money & Banking","Finance & Commerce","Abbreviations"];
+const T=[
+// COMPANY STRUCTURE
+{s:0,t:"an executive",ru:"руководитель, топ-менеджер",d:"a senior manager or decision-maker in an organization who is responsible for implementing plans and overseeing operations.",e:"Старший менеджер, который принимает решения, воплощает планы и контролирует работу.",k:["senior","manager","decision-maker","responsible","implementing","overseeing"]},
+{s:0,t:"the Board of Directors (the Board)",ru:"совет директоров",d:"a group of elected or appointed members who oversee the management of a company, set its strategic direction, and represent shareholders’ interests.",e:"Избранные или назначенные члены: контролируют менеджмент, задают стратегию, защищают интересы акционеров.",k:["group","elected","appointed","oversee","strategic","shareholders"]},
+{s:0,t:"chairman",ru:"председатель (совета директоров)",d:"the head of the Board of Directors who leads board meetings, and often acts as a link between the Board and the company’s executive team.",e:"Глава совета директоров: ведёт заседания и связывает совет с исполнительным руководством. Chairman ≠ CEO!",k:["head","Board","leads","meetings","link","executive"]},
+{s:0,t:"chain of command",ru:"цепочка подчинения, вертикаль власти",d:"the formal line of authority and communication within an organization that shows how instructions flow from top management down to lower levels.",e:"Официальная линия власти: как распоряжения идут сверху вниз.",k:["formal","line","authority","communication","instructions","flow"]},
+{s:0,t:"head office",ru:"головной офис, штаб-квартира",d:"the principal administrative and managerial center of a company where key decisions are made and overall operations are coordinated.",e:"Главный центр компании: здесь принимают ключевые решения и координируют всю работу.",k:["principal","administrative","managerial","center","decisions","coordinated"]},
+{s:0,t:"hierarchy",ru:"иерархия",d:"a system in which people or groups are ranked one above the other according to status, authority, or level of responsibility within an organization.",e:"Люди расставлены «один над другим» по статусу, власти, ответственности.",k:["system","ranked","above","status","authority","responsibility"]},
+{s:0,t:"workforce",ru:"рабочая сила, персонал",d:"all the people employed by a company or working in a particular industry.",e:"Все сотрудники компании или все работники отрасли.",k:["all","people","employed","company","industry"]},
+{s:0,t:"senior (top) managers",ru:"высшее руководство, топ-менеджеры",d:"high-level executives (e.g., CEO, CFO, COO) responsible for setting organizational goals, making major strategic decisions, and managing the overall direction of the company.",e:"Верхушка (CEO, CFO, COO): ставят цели, принимают стратегические решения, задают общее направление.",k:["high-level","executives","goals","strategic","decisions","direction"]},
+{s:0,t:"middle managers",ru:"менеджеры среднего звена",d:"managers who implement the strategies and policies set by top management, supervise front-line managers, and coordinate resources and teams to achieve departmental goals.",e:"Воплощают стратегию топов, руководят младшими менеджерами, координируют ресурсы отдела.",k:["implement","strategies","policies","supervise","front-line","coordinate"]},
+{s:0,t:"junior managers",ru:"младшие менеджеры, руководители низшего звена",d:"entry-level or lower-rank managers who oversee day-to-day operations, directly supervise employees, and ensure that specific tasks and operational goals are met.",e:"Начальный уровень: повседневная работа, прямое руководство сотрудниками, выполнение конкретных задач.",k:["entry-level","lower-rank","day-to-day","supervise","employees","tasks"]},
+{s:0,t:"organisation chart",ru:"организационная схема (оргструктура)",d:"a diagram that shows the structure of an organization, including the relationships between different positions, departments, and levels of authority.",e:"Схема компании: должности, отделы, уровни власти и связи между ними.",k:["diagram","structure","relationships","positions","departments","authority"]},
+{s:0,t:"president",ru:"президент (компании)",d:"the highest-ranking executive in a company (in some organizations, equivalent to the CEO) who leads the management team, sets key goals, and represents the company externally.",e:"Самый высокий руководитель (иногда = CEO): ведёт команду, ставит цели, представляет компанию вовне.",k:["highest-ranking","executive","CEO","leads","goals","represents"]},
+{s:0,t:"vice president",ru:"вице-президент",d:"a senior executive who reports to the president or CEO, oversees a specific area of the business (e.g., operations, sales), and may act on behalf of the president when needed.",e:"Подчиняется президенту/CEO, отвечает за своё направление (продажи, операции), может замещать президента.",k:["senior","executive","reports","oversees","specific","behalf"]},
+{s:0,t:"shareholder",ru:"акционер",d:"a person or entity that owns shares (stock) in a company and therefore has a financial stake in its performance; shareholders may vote on major decisions and receive dividends.",e:"Владеет акциями, заинтересован в успехе компании, голосует по важным вопросам, получает дивиденды.",k:["owns","shares","stake","performance","vote","dividends"]},
+{s:0,t:"Marketing Dept.",ru:"отдел маркетинга",d:"the department responsible for promoting the company’s products or services, analyzing market trends, identifying target customers, and developing advertising and branding strategies.",e:"Продвижение продуктов, анализ рынка, целевая аудитория, реклама и бренд.",k:["promoting","products","trends","target","advertising","branding"]},
+{s:0,t:"Finance Dept.",ru:"финансовый отдел",d:"the department that manages the company’s financial activities, including budgeting, accounting, financial reporting, cash flow, and investment decisions.",e:"Бюджет, бухгалтерия, отчётность, денежный поток, инвестиции.",k:["financial","budgeting","accounting","reporting","cash flow","investment"]},
+{s:0,t:"Production Dept.",ru:"производственный отдел",d:"the department in charge of manufacturing goods or delivering services.",e:"Отвечает за выпуск товаров или оказание услуг.",k:["department","charge","manufacturing","goods","delivering","services"]},
+{s:0,t:"subordinate",ru:"подчинённый",d:"a person who reports to a superior in the organizational hierarchy; someone lower in rank.",e:"Тот, кто подчиняется начальнику (superior); ниже по должности.",k:["person","reports","superior","hierarchy","lower","rank"]},
+{s:0,t:"span of control",ru:"норма управляемости",d:"the number of subordinates that a manager can effectively supervise and manage at one time; it reflects how wide or narrow a manager’s direct responsibility is.",e:"Сколько подчинённых менеджер может эффективно вести одновременно — «широкий» или «узкий» охват.",k:["number","subordinates","effectively","supervise","wide","narrow"]},
+// MANAGEMENT VERBS
+{s:1,t:"to appoint",ru:"назначать (на должность)",d:"to officially assign someone to a position or role, usually through a formal decision by higher authorities (e.g., the board or a senior executive).",e:"Официально ставить на должность решением вышестоящих (совета, топ-менеджера).",k:["officially","assign","position","role","formal","decision"]},
+{s:1,t:"to promote",ru:"повышать (в должности)",d:"to raise someone to a higher position or rank in an organization, usually as a recognition of good performance or increased responsibility.",e:"Поднять на более высокую должность — в награду за хорошую работу.",k:["raise","higher","position","rank","recognition","performance"]},
+{s:1,t:"to head",ru:"возглавлять",d:"to be in charge of a department, team, or organization.",e:"Быть во главе отдела, команды, организации.",k:["charge","department","team","organization"]},
+{s:1,t:"to be responsible for (to have responsibility for)",ru:"отвечать за, нести ответственность за",d:"to have a duty or obligation to deal with something or someone; to ensure that a task, project, or area of work is completed correctly and on time.",e:"Иметь обязанность заниматься чем-то и следить, чтобы всё сделано правильно и вовремя.",k:["duty","obligation","deal","ensure","correctly","time"]},
+{s:1,t:"to supervise",ru:"руководить, контролировать (работу)",d:"to oversee, monitor, and guide the work of others to ensure it meets required standards and deadlines.",e:"Наблюдать, проверять и направлять чужую работу — чтобы соблюдались стандарты и сроки.",k:["oversee","monitor","guide","work","standards","deadlines"]},
+{s:1,t:"to run a company",ru:"управлять компанией, руководить бизнесом",d:"to manage and operate a business, making key decisions, setting goals, and ensuring the organization functions effectively to achieve its objectives.",e:"Управлять бизнесом: решения, цели, эффективная работа.",k:["manage","operate","business","decisions","goals","effectively"]},
+{s:1,t:"to employ",ru:"нанимать, держать в штате",d:"to hire and pay someone to work for an organization on a regular basis.",e:"Нанимать и платить за постоянную работу.",k:["hire","pay","work","organization","regular"]},
+{s:1,t:"to recruit",ru:"набирать (персонал), подбирать кандидатов",d:"to find, attract, and select suitable candidates for job openings.",e:"Найти, привлечь и отобрать кандидатов на вакансии. Три глагола: find – attract – select.",k:["find","attract","select","suitable","candidates","openings"]},
+{s:1,t:"to fire",ru:"увольнять",d:"to dismiss an employee from their job, typically due to poor performance, misconduct, or organizational changes.",e:"Уволить: за плохую работу, нарушения или из-за реорганизации.",k:["dismiss","employee","poor","performance","misconduct","changes"]},
+// BUSINESS & ECONOMY
+{s:2,t:"competition",ru:"конкуренция",d:"the rivalry between businesses or individuals trying to achieve the same goal (e.g., gaining market share or customers).",e:"Соперничество за одну цель — долю рынка, клиентов.",k:["rivalry","businesses","individuals","same","goal","market share"]},
+{s:2,t:"consumer",ru:"потребитель",d:"a person who buys and uses goods or services for personal purposes rather than for resale or commercial use.",e:"Покупает для себя, а не для перепродажи.",k:["person","buys","uses","goods","personal","resale"]},
+{s:2,t:"costs",ru:"издержки, затраты",d:"the expenses incurred by a business or individual when producing goods, delivering services, or carrying out activities.",e:"Расходы на производство товаров, оказание услуг, ведение деятельности.",k:["expenses","incurred","producing","goods","delivering","activities"]},
+{s:2,t:"goods",ru:"товары",d:"physical products that are manufactured, bought, and sold.",e:"Физические продукты: производят, покупают, продают. Пара к services.",k:["physical","products","manufactured","bought","sold"]},
+{s:2,t:"income",ru:"доход",d:"money received on a regular basis from work, investments, business activities, or other sources.",e:"Деньги, которые регулярно поступают: от работы, инвестиций, бизнеса.",k:["money","received","regular","work","investments","sources"]},
+{s:2,t:"profit",ru:"прибыль",d:"the financial gain made when revenue from sales exceeds the total costs and expenses involved in producing and selling goods or services.",e:"Выгода, когда выручка больше всех затрат. Profit = revenue − costs.",k:["financial","gain","revenue","exceeds","costs","expenses"]},
+{s:2,t:"net profit",ru:"чистая прибыль",d:"the final profit remaining after all operating expenses, taxes, interest, and other deductions have been subtracted from total revenue.",e:"Что остаётся после вычета ВСЕГО: расходов, налогов, процентов.",k:["final","remaining","operating","taxes","interest","subtracted"]},
+{s:2,t:"labor",ru:"труд, рабочая сила",d:"refers to the workforce collectively as a factor of production.",e:"Работники в целом как фактор производства (наряду с землёй и капиталом).",k:["workforce","collectively","factor","production"]},
+{s:2,t:"revenue",ru:"выручка",d:"the total amount of money a company earns from its business activities (e.g., sales of goods or services) before any costs or expenses are deducted.",e:"ВСЕ заработанные деньги ДО вычета затрат. Revenue ≠ profit!",k:["total","money","earns","activities","sales","before"]},
+{s:2,t:"subsidies",ru:"субсидии",d:"financial support or assistance provided by governments to businesses, industries, or individuals to reduce costs, encourage certain activities, or stabilize markets.",e:"Господдержка деньгами: снизить затраты, поощрить нужную деятельность, стабилизировать рынок.",k:["financial","support","governments","reduce","encourage","stabilize"]},
+{s:2,t:"trade",ru:"торговля",d:"the activity of buying and selling goods and services, either within a country or between countries.",e:"Купля-продажа товаров и услуг — внутри страны или между странами.",k:["buying","selling","goods","services","within","between"]},
+{s:2,t:"charge",ru:"плата, сбор; штраф",d:"a fee or amount of money that someone has to pay for a service, product, or as a penalty.",e:"Сумма к оплате — за услугу, товар или как штраф.",k:["fee","amount","pay","service","product","penalty"]},
+{s:2,t:"expense",ru:"расход, трата",d:"money spent by an individual or organization on goods, services, or operations.",e:"Деньги, потраченные на товары, услуги, работу компании.",k:["money","spent","individual","organization","goods","operations"]},
+{s:2,t:"prospect",ru:"потенциальный клиент",d:"a potential customer or client who might be interested in buying a product or service.",e:"Возможный покупатель, который может заинтересоваться продуктом.",k:["potential","customer","client","interested","buying"]},
+// BUSINESS TRAVEL
+{s:3,t:"check-in desk",ru:"стойка регистрации",d:"the counter at an airport where passengers present their tickets, hand over their luggage, and receive a boarding pass before departure.",e:"Стойка в аэропорту: показываешь билет, сдаёшь багаж, получаешь посадочный.",k:["counter","airport","tickets","luggage","boarding pass","departure"]},
+{s:3,t:"check-in luggage",ru:"сдаваемый (зарегистрированный) багаж",d:"suitcases and bags that passengers hand over to the airline staff at the check-in desk to be transported in the aircraft's cargo hold.",e:"Чемоданы и сумки, которые сдают на стойке; летят в багажном отсеке.",k:["suitcases","bags","hand over","airline","staff","cargo"]},
+{s:3,t:"to check-out",ru:"выехать (выписаться) из отеля",d:"to officially leave a hotel (or other accommodation) after settling the bill and returning the room key.",e:"Официально уехать из отеля: оплатить счёт и сдать ключ.",k:["officially","leave","hotel","settling","bill","key"]},
+{s:3,t:"currency",ru:"валюта",d:"the system of money (coins and banknotes) that is used in a particular country or region (e.g., the euro, the dollar, the pound).",e:"Денежная система страны или региона: монеты и банкноты (евро, доллар, фунт).",k:["system","money","coins","banknotes","country","region"]},
+{s:3,t:"customs duty",ru:"таможенная пошлина",d:"a tax that must be paid on goods imported into or exported out of a country.",e:"Налог на ввоз или вывоз товаров. Пара к customs (сама таможня).",k:["tax","paid","goods","imported","exported","country"]},
+{s:3,t:"customs",ru:"таможня",d:"the official government department or authority responsible for controlling the flow of goods (and people) into and out of a country, and for collecting import taxes.",e:"Госорган: контролирует ввоз/вывоз товаров (и людей) и собирает пошлины.",k:["official","government","authority","controlling","flow","collecting"]},
+{s:3,t:"departures",ru:"зона вылета («Отправление»)",d:"the section of an airport (or station) where passengers wait for and board flights that are leaving.",e:"Часть аэропорта, где ждут вылета и садятся на рейс.",k:["section","airport","wait","board","flights","leaving"]},
+{s:3,t:"gate (departure gate)",ru:"выход на посадку, гейт",d:"the specific numbered exit in an airport terminal where passengers board their flight.",e:"Конкретный выход с номером, через который садятся на рейс.",k:["specific","numbered","exit","terminal","board","flight"]},
+{s:3,t:"destination",ru:"пункт назначения",d:"the place to which someone or something is travelling or being sent; the final point of a journey.",e:"Куда едут или куда отправляют; конечная точка пути.",k:["place","travelling","sent","final","point","journey"]},
+{s:3,t:"hotel amenities",ru:"удобства и услуги отеля",d:"the extra facilities and services provided by a hotel to make guests' stay more comfortable (e.g., Wi-Fi, swimming pool, gym, room service, laundry).",e:"Дополнительные удобства для комфорта гостей: Wi-Fi, бассейн, спортзал, прачечная.",k:["extra","facilities","services","comfortable","Wi-Fi","gym"]},
+{s:3,t:"itinerary",ru:"маршрут, план поездки",d:"a detailed plan or schedule of a journey, including the places to be visited, the route, and the times of travel and accommodation.",e:"Подробный план поездки: места, маршрут, время, проживание.",k:["detailed","plan","schedule","journey","route","accommodation"]},
+{s:3,t:"to sign",ru:"подписывать",d:"to write your name (or a personal mark) on a document, contract, or receipt to confirm that you agree with its content or have received something.",e:"Поставить имя/подпись на документе — подтвердить согласие или получение.",k:["write","name","document","contract","confirm","agree"]},
+{s:3,t:"twin room",ru:"номер с двумя односпальными кроватями (twin)",d:"a hotel room with two separate single beds, usually booked by two people who prefer to sleep separately.",e:"ДВЕ отдельные кровати. Пара к double room (одна большая).",k:["hotel","room","two","separate","single","beds"]},
+{s:3,t:"double room",ru:"номер с двуспальной кроватью",d:"a hotel room with one large bed (double bed) for two people.",e:"ОДНА большая кровать на двоих. Пара к twin room.",k:["hotel","room","one","large","bed","people"]},
+{s:3,t:"luggage claim",ru:"выдача багажа",d:"the area at an airport where passengers collect their checked-in luggage after arriving on a flight.",e:"Зона, где после прилёта забирают сданный багаж.",k:["area","airport","collect","checked-in","arriving","flight"]},
+{s:3,t:"security check",ru:"досмотр, контроль безопасности",d:"the procedure at an airport (or other public place) where passengers and their belongings are screened to ensure they do not carry dangerous or prohibited items.",e:"Проверка людей и вещей на опасные и запрещённые предметы.",k:["procedure","screened","belongings","dangerous","prohibited","items"]},
+// MONEY & BANKING
+{s:4,t:"interest rate",ru:"процентная ставка",d:"the percentage charged by a bank or lender for borrowing money, or paid by a bank to a depositor for keeping money in an account.",e:"Процент, который берут за кредит или платят вкладчику за деньги на счёте.",k:["percentage","charged","bank","lender","borrowing","depositor"]},
+{s:4,t:"withdrawal",ru:"снятие (денег со счёта)",d:"the act of taking money out of a bank account.",e:"Снять деньги со счёта. Пара к deposit.",k:["act","taking","money","out","bank","account"]},
+{s:4,t:"mortgage",ru:"ипотека",d:"a long-term loan provided by a bank or building society to buy property (a house or flat), where the property itself serves as security for the loan.",e:"Долгосрочный кредит на жильё; само жильё — залог.",k:["long-term","loan","bank","property","security"]},
+{s:4,t:"to be good with numbers",ru:"хорошо считать, дружить с цифрами",d:"being able to quickly add sums or do calculations in one’s head.",e:"Быстро считать в уме.",k:["able","quickly","add","sums","calculations","head"]},
+{s:4,t:"debt",ru:"долг",d:"an amount of money that a person or organization owes to another person, bank, or company.",e:"Сумма, которую ты должен кому-то.",k:["amount","money","owes","person","bank","company"]},
+{s:4,t:"to be in the red",ru:"быть в минусе (в долгах)",d:"to have a negative balance on a bank account; to owe more money than you have.",e:"Отрицательный баланс; должен больше, чем имеешь. (В бухгалтерии долги писали красным.)",k:["negative","balance","bank","account","owe","more"]},
+{s:4,t:"living cost",ru:"стоимость жизни, прожиточный минимум",d:"the amount of money needed to cover basic expenses such as food, housing, transport, and utilities in a particular place.",e:"Сколько нужно на базовые расходы: еда, жильё, транспорт, коммуналка.",k:["money","needed","basic","expenses","housing","utilities"]},
+{s:4,t:"deposit",ru:"вклад, депозит",d:"a sum of money placed in a bank account for safekeeping.",e:"Деньги, положенные в банк на хранение. Пара к withdrawal.",k:["sum","money","placed","bank","account","safekeeping"]},
+{s:4,t:"to do the math",ru:"посчитать, прикинуть",d:"make a calculation/examine facts and figures to come to a conclusion, especially when the answer is obvious.",e:"Посчитать или взглянуть на факты и цифры — особенно когда ответ очевиден.",k:["calculation","examine","facts","figures","conclusion","obvious"]},
+{s:4,t:"bank account",ru:"банковский счёт",d:"a place for you to deposit, withdraw and transfer money, make payments, pay bills.",e:"Куда кладёшь, откуда снимаешь и переводишь деньги, платишь по счетам.",k:["place","deposit","withdraw","transfer","payments","bills"]},
+{s:4,t:"to meet the needs",ru:"удовлетворять потребности",d:"to satisfy the requirements or demands of a person, group, or situation.",e:"Удовлетворить требования человека, группы или ситуации.",k:["satisfy","requirements","demands","person","group","situation"]},
+{s:4,t:"big-ticket item",ru:"дорогая (крупная) покупка",d:"an expensive product or purchase, such as a car, house.",e:"Дорогая вещь — машина, дом.",k:["expensive","product","purchase","car","house"]},
+{s:4,t:"loan",ru:"кредит, заём, ссуда",d:"a sum of money lent to a person or organization that must be paid back, usually with interest, over an agreed period.",e:"Деньги в долг; вернуть с процентами в оговорённый срок.",k:["sum","lent","back","interest","agreed","period"]},
+{s:4,t:"creditworthiness",ru:"кредитоспособность",d:"the extent to which a person or company is considered financially reliable and able to repay borrowed money.",e:"Насколько человек или компания надёжны и смогут вернуть долг.",k:["extent","considered","financially","reliable","able","repay"]},
+{s:4,t:"collateral",ru:"залог, обеспечение (по кредиту)",d:"an asset (such as property, savings, or equipment) that a borrower offers to a lender as security for a loan.",e:"Имущество, которое заёмщик даёт кредитору как гарантию.",k:["asset","property","borrower","lender","security","loan"]},
+{s:4,t:"investment advisory",ru:"инвестиционный консалтинг",d:"a professional service that provides expert advice and recommendations to individuals or companies on how to invest their money effectively and manage portfolios.",e:"Профессиональные советы, как выгодно вложить деньги и управлять портфелем.",k:["professional","service","expert","advice","invest","portfolios"]},
+{s:4,t:"retirement planning",ru:"пенсионное планирование",d:"the process of setting financial goals and making arrangements (such as savings, pensions, and investments) to ensure financial security after leaving employment.",e:"Ставим финансовые цели и копим (сбережения, пенсия, инвестиции), чтобы быть обеспеченным после работы.",k:["process","financial","goals","savings","pensions","security"]},
+// FINANCE & COMMERCE
+{s:5,t:"commerce",ru:"коммерция, торговля",d:"the activity of buying and selling goods and services, especially on a large scale or between businesses and countries; trade.",e:"Купля-продажа, особенно в крупном масштабе — между компаниями и странами.",k:["buying","selling","goods","services","large","scale"]},
+{s:5,t:"money laundering",ru:"отмывание денег",d:"the illegal process of concealing the origin of money by moving it through legitimate businesses or bank accounts to make it appear legal.",e:"Скрыть, откуда деньги, прогнав их через законный бизнес или счета.",k:["illegal","process","concealing","origin","legitimate","legal"]},
+{s:5,t:"accountability",ru:"подотчётность, ответственность",d:"the obligation of an individual or organization to take responsibility for their actions, decisions, and financial management, and to be answerable to others for the results.",e:"Обязанность отвечать за свои действия и решения и отчитываться о результатах.",k:["obligation","responsibility","actions","decisions","answerable","results"]},
+{s:5,t:"precursor",ru:"предвестник, предшественник",d:"something that comes before and signals or leads to the development of something else.",e:"То, что появляется раньше и предвещает или ведёт к чему-то другому.",k:["something","comes","before","signals","leads","development"]},
+{s:5,t:"to propel",ru:"продвигать, двигать вперёд, стимулировать",d:"to drive, push, or move something forward; to stimulate the growth or development of something (e.g., to propel economic growth).",e:"Толкать вперёд; стимулировать рост (propel economic growth).",k:["drive","push","forward","stimulate","growth","development"]},
+{s:5,t:"fee",ru:"плата, гонорар, взнос",d:"a sum of money charged for a professional service or for the use of a facility.",e:"Плата за профессиональную услугу или пользование чем-то.",k:["sum","money","charged","professional","service","facility"]},
+{s:5,t:"indebtedness",ru:"задолженность",d:"the state of owing money; the total amount of debt that a person, company, or country has.",e:"Состояние «быть должным»; общий объём долга.",k:["state","owing","money","total","amount","debt"]},
+{s:5,t:"to showcase",ru:"демонстрировать, представлять (в выгодном свете)",d:"to display or present something (a product, service, or achievement) in an attractive way to demonstrate its qualities and attract attention.",e:"Красиво показать продукт или достижение, чтобы привлечь внимание.",k:["display","present","attractive","demonstrate","qualities","attention"]},
+{s:5,t:"to cap",ru:"ограничивать (сверху)",d:"to set an upper limit on something (e.g., to cap prices, to cap bonuses); to restrict the maximum amount.",e:"Установить верхний предел (cap = «крышка»): cap prices, cap bonuses.",k:["set","upper","limit","prices","restrict","maximum"]},
+// ABBREVIATIONS
+{s:6,t:"HR Department",f:"Human Resources Department",ru:"отдел кадров, HR",d:"the department within a company responsible for managing employees, including recruitment, hiring, training, payroll, benefits, and employee relations.",e:"Всё про сотрудников: наём, обучение, зарплата, льготы, отношения в коллективе.",k:["managing","employees","recruitment","training","payroll","benefits"]},
+{s:6,t:"MD",f:"Managing Director",ru:"управляющий директор",d:"the senior executive responsible for management and overall performance of a company.",e:"Старший руководитель, отвечает за управление и общие результаты компании.",k:["senior","executive","management","overall","performance","company"]},
+{s:6,t:"CEO",f:"Chief Executive Officer",ru:"генеральный директор",d:"the highest-ranking executive in a company, responsible for making major corporate decisions, managing overall operations, and acting as the main point of communication between the board of directors and the company.",e:"Самый главный руководитель: крупные решения, общее управление, связь между советом директоров и компанией.",k:["highest-ranking","executive","major","decisions","operations","communication"]},
+{s:6,t:"R&D Department",f:"Research and Development Department",ru:"отдел исследований и разработок (НИОКР)",d:"the department responsible for innovation, scientific research, and the development of new products, services, or technologies.",e:"Инновации, наука, разработка новых продуктов и технологий.",k:["innovation","scientific","research","development","new","technologies"]},
+{s:6,t:"IT Department",f:"Information Technology Department",ru:"IT-отдел",d:"the department responsible for managing a company's computer systems, networks, software, data security, and technical support.",e:"Компьютеры, сети, ПО, защита данных, техподдержка.",k:["computer","systems","networks","software","security","support"]},
+{s:6,t:"PR Department",f:"Public Relations Department",ru:"отдел по связям с общественностью (PR)",d:"the department responsible for managing the company's public image, communication with the media, customers, investors, and other stakeholders, including press releases and crisis management.",e:"Имидж компании, общение со СМИ, клиентами, инвесторами; пресс-релизы, кризисы.",k:["image","media","investors","stakeholders","press","crisis"]},
+{s:6,t:"CFO",f:"Chief Financial Officer",ru:"финансовый директор",d:"the senior executive responsible for managing the financial activities of a company, including financial planning, budgeting, cash flow, risk management, and financial reporting.",e:"Главный по финансам: планирование, бюджет, денежный поток, риски, отчётность.",k:["senior","executive","planning","budgeting","risk","reporting"]},
+{s:6,t:"EEA",f:"European Economic Area",ru:"Европейская экономическая зона (ЕЭЗ)",d:"an economic zone that includes the member states of the European Union and others, which allows for the free movement of goods, services, capital, and people among its members.",e:"Страны ЕС + некоторые другие; свободное движение товаров, услуг, капитала и людей.",k:["economic","zone","European Union","free","movement","capital"]},
+{s:6,t:"GDP",f:"gross domestic product",ru:"ВВП, валовой внутренний продукт",d:"the total monetary value of all goods and services produced within a country's borders over a specific period (usually a year); a key indicator of a country's economic size and performance.",e:"Стоимость всего произведённого в стране за период (обычно год) — главный показатель размера экономики.",k:["total","monetary","value","produced","borders","indicator"]},
+{s:6,t:"FDI",f:"foreign direct investment",ru:"прямые иностранные инвестиции (ПИИ)",d:"investment made by a company or individual in one country into business interests located in another country.",e:"Компания/человек из одной страны вкладывается в бизнес в другой.",k:["investment","company","individual","business","interests","another"]},
+{s:6,t:"WTO",f:"World Trade Organization",ru:"Всемирная торговая организация (ВТО)",d:"an international organization that regulates and facilitates trade between nations, provides a framework for negotiating trade agreements, and resolves trade disputes between its member countries.",e:"Регулирует мировую торговлю, площадка для соглашений, решает торговые споры.",k:["international","regulates","facilitates","framework","agreements","disputes"]},
+{s:6,t:"EU",f:"European Union",ru:"Европейский союз (ЕС)",d:"a political and economic union of European countries that share common policies, a single market, and a common currency (the euro), aimed at promoting integration and cooperation among its members.",e:"Политический и экономический союз: общая политика, единый рынок, евро.",k:["political","economic","policies","market","currency","euro"]},
+{s:6,t:"TTIP",f:"Transatlantic Trade and Investment Partnership",ru:"Трансатлантическое торговое и инвестиционное партнёрство",d:"a proposed comprehensive trade and investment agreement between the European Union and the United States, aimed at reducing tariffs and regulatory barriers to trade.",e:"ПРЕДЛАГАВШЕЕСЯ соглашение ЕС и США: снизить пошлины и барьеры.",k:["proposed","agreement","European Union","United States","tariffs","barriers"]},
+{s:6,t:"NAFTA",f:"North American Free Trade Agreement",ru:"Североамериканское соглашение о свободной торговле (НАФТА)",d:"a trade agreement between Canada, Mexico, and the United States that eliminated most tariffs and trade barriers among the three countries.",e:"Канада + Мексика + США: отменили большинство пошлин и барьеров.",k:["agreement","Canada","Mexico","United States","eliminated","tariffs"]},
+{s:6,t:"NTBs",f:"Non-tariff barriers",ru:"нетарифные барьеры",d:"restrictions on international trade that are not in the form of tariffs, such as quotas, import licenses or technical standards, which can limit imports.",e:"Ограничения торговли НЕ в виде пошлин: квоты, лицензии, техстандарты.",k:["restrictions","international","tariffs","quotas","licenses","standards"]},
+{s:6,t:"ATM",f:"automated teller machine",ru:"банкомат",d:"an electronic banking machine that allows customers to withdraw cash, check their balance, and perform other banking transactions using a bank card, without the need for a bank teller.",e:"Снять наличные, проверить баланс и т. д. по карте — без кассира (teller).",k:["electronic","machine","withdraw","cash","balance","teller"]}
+];
+T.forEach((x,i)=>x.id=i);
+
+// ---------- helpers ----------
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&");
+// the term part at the start of each definition (everything before the first " is / are / means")
+function splitDef(d){return ["",d]}
+const kwRe=(k,flags)=>new RegExp("(^|[^A-Za-z0-9>])("+reEsc(k)+")(?![A-Za-z0-9])",flags||"i");
+
+// ---------- storage ----------
+const KEY="econ-km2-v1";
+let box={};
+try{box=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){box={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(box))}catch(e){}}
+function getB(id){return box[id]===undefined?-1:box[id]} // -1 unseen, 0 hard, 1-2 learning, 3+ learned
+function mark(id,ok){const b=getB(id);box[id]=ok?Math.min(5,Math.max(0,b)+1):0;save();renderProgress()}
+
+// ---------- state ----------
+let active=new Set(SECTIONS.map((_,i)=>i));
+let mode="cards";
+const pool=()=>T.filter(x=>active.has(x.s));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pickSmart(exclude){
+  const p=pool().filter(x=>x.id!==exclude);
+  const w=p.map(x=>{const b=getB(x.id);return b<0?4:b===0?6:b===1?4:b===2?3:b===3?1.2:0.6});
+  let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<p.length;i++){r-=w[i];if(r<=0)return p[i]}
+  return p[0];
+}
+function highlight(def,keys){
+  const [head,tail]=splitDef(def);
+  let h=esc(tail);
+  keys.slice().sort((a,b)=>b.length-a.length).forEach(k=>{h=h.replace(kwRe(k),'$1<span class="kw">$2</span>')});
+  return esc(head)+h;
+}
+const masked=x=>x.d;
+
+// ---------- UI shell ----------
+const MODES=[
+ ["cards","Карточки","термин → перевод и определение"],
+ ["choose","Узнай термин","определение → выбери термин"],
+ ["chooseDef","Узнай определение","термин → выбери определение"],
+ ["gaps","Пропуски","впиши ключевое слово"],
+ ["type","Напиши термин","по определению и переводу"],
+ ["exam","Пробная КМ","4 термина, пишешь определения"],
+ ["list","Весь список","смотреть и повторять"]
+];
+function renderChips(){
+  const c=document.getElementById("chips");
+  c.innerHTML='<button class="chip '+(active.size===SECTIONS.length?"on":"")+'" data-all="1">Все темы</button>'+
+   SECTIONS.map((s,i)=>'<button class="chip '+(active.has(i)&&active.size!==SECTIONS.length?"on":"")+'" data-s="'+i+'">'+esc(s)+'</button>').join("");
+  c.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    if(b.dataset.all){active=new Set(SECTIONS.map((_,i)=>i))}
+    else{const i=+b.dataset.s;
+      if(active.size===SECTIONS.length){active=new Set([i])}
+      else if(active.has(i)){active.delete(i);if(!active.size)active=new Set(SECTIONS.map((_,i)=>i))}
+      else active.add(i)}
+    renderChips();renderProgress();start();
+  });
+}
+function renderModes(){
+  const m=document.getElementById("modes");
+  m.innerHTML=MODES.map(([id,n,d])=>'<button class="mode '+(mode===id?"on":"")+'" data-m="'+id+'"><b>'+n+'</b><small>'+d+'</small></button>').join("");
+  m.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderModes();start()});
+}
+function renderProgress(){
+  const p=pool();let L=0,M=0,H=0,U=0;
+  p.forEach(x=>{const b=getB(x.id);if(b>=3)L++;else if(b>=1)M++;else if(b===0)H++;else U++});
+  document.getElementById("pText").textContent="Выучено "+L+" из "+p.length;
+  const pc=n=>(n/p.length*100)+"%";
+  document.getElementById("pBar").innerHTML=
+   '<span style="width:'+pc(L)+';background:var(--ok)"></span><span style="width:'+pc(M)+';background:var(--khaki)"></span><span style="width:'+pc(H)+';background:var(--rose)"></span>';
+}
+document.getElementById("resetBtn").onclick=()=>{if(confirmReset()){box={};save();renderProgress();start()}};
+let resetArmed=false;
+function confirmReset(){ // no browser dialogs: tap twice to confirm
+  const b=document.getElementById("resetBtn");
+  if(resetArmed){resetArmed=false;b.textContent="сбросить прогресс";return true}
+  resetArmed=true;b.textContent="нажми ещё раз, чтобы сбросить";
+  setTimeout(()=>{resetArmed=false;b.textContent="сбросить прогресс"},3000);return false;
+}
+const P=()=>document.getElementById("panel");
+let last=-1,streak=0,answered=0;
+function metaLine(x){return '<div class="meta"><span>'+esc(SECTIONS[x.s])+'</span><span>серия: '+streak+' ✓ · ответов: '+answered+'</span></div>'}
+function result(ok,x){answered++;streak=ok?streak+1:0;mark(x.id,ok)}
+
+// ---------- modes ----------
+function start(){({cards,choose,chooseDef,gaps,type,exam,list})[mode]()}
+
+function cards(){
+  const x=pickSmart(last);last=x.id;
+  P().innerHTML=metaLine(x)+
+  '<div class="flip" id="fl"><div class="flip-in">'+
+   '<div class="face front"><div class="term">'+esc(x.t)+'</div><div class="hint">Вспомни перевод и определение по-английски, потом нажми на карточку</div></div>'+
+   '<div class="face back">'+(x.f?'<div class="full">'+esc(x.f)+'</div>':'')+'<div class="ru">'+esc(x.ru)+'</div><div class="def">'+highlight(x.d,x.k)+'</div><div class="expl">💡 '+esc(x.e)+'</div></div>'+
+  '</div></div>'+
+  '<div class="btns" id="cb"><button class="btn b-main" id="turn">Показать ответ</button></div>';
+  const fl=document.getElementById("fl");
+  const show=()=>{fl.classList.add("turned");document.getElementById("cb").innerHTML=
+    '<button class="btn b-bad" id="no">Ещё учу</button><button class="btn b-ok" id="yes">Знаю</button>';
+    document.getElementById("no").onclick=()=>{result(false,x);cards()};
+    document.getElementById("yes").onclick=()=>{result(true,x);cards()}};
+  fl.onclick=()=>{if(!fl.classList.contains("turned"))show();else fl.classList.remove("turned")};
+  document.getElementById("turn").onclick=show;
+}
+
+function distractors(x,n){
+  const same=shuffle(pool().filter(y=>y.id!==x.id&&y.s===x.s));
+  const other=shuffle(T.filter(y=>y.id!==x.id&&y.s!==x.s));
+  return same.concat(other).slice(0,n);
+}
+function mcq(x,question,qClass,optText){
+  const opts=shuffle([x].concat(distractors(x,3)));
+  P().innerHTML=metaLine(x)+'<p class="q '+qClass+'">'+question+'</p><div class="opts">'+
+   opts.map(o=>'<button class="opt" data-id="'+o.id+'">'+optText(o)+'</button>').join("")+'</div><div id="fb"></div>';
+  P().querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.id===x.id;
+    P().querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.id===x.id)o.classList.add("ok")});
+    if(!ok)b.classList.add("bad");
+    result(ok,x);
+    document.getElementById("fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+(ok?"Верно!":"Не совсем.")+'</b> <b>'+esc(x.t)+'</b>'+(x.f?' ('+esc(x.f)+')':'')+' — '+esc(x.ru)+'<br><span class="small">'+esc(x.e)+'</span></div>'+
+     '<div class="row"><button class="btn b-main" id="nx">Дальше →</button></div>';
+    document.getElementById("nx").onclick=start;
+  });
+}
+function choose(){const x=pickSmart(last);last=x.id;
+  mcq(x,esc(masked(x)),"",o=>'<b>'+esc(o.t)+'</b>')}
+function chooseDef(){const x=pickSmart(last);last=x.id;
+  mcq(x,esc(x.t)+(x.f?'<br><span class="small">'+esc(x.f)+'</span>':''),"term",o=>esc(masked(o)))}
+
+function norm(s){return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9'\- ]/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+
+function gaps(){
+  const x=pickSmart(last);last=x.id;
+  const [head,tail]=splitDef(x.d);
+  const cands=x.k.filter(k=>k.length>3&&kwRe(k).test(tail));
+  const k=cands[Math.floor(Math.random()*cands.length)]||x.k[0];
+  const html=esc(head)+esc(tail).replace(kwRe(k),'$1<span class="gap">&nbsp;'+esc(k[0])+'…&nbsp;</span>');
+  P().innerHTML=metaLine(x)+'<p class="small">Термин: <b>'+esc(x.t)+'</b>'+(x.f?' — '+esc(x.f):'')+' ('+esc(x.ru)+')</p><p class="q">'+html+'</p>'+
+   '<input type="text" id="inp" placeholder="пропущенное слово" autocomplete="off" autocapitalize="off"><div class="row"><button class="btn b-main" id="chk">Проверить</button><button class="btn b-soft" id="skip">Не знаю</button></div><div id="fb"></div>';
+  const inp=document.getElementById("inp");inp.focus();
+  let done=false;
+  const check=giveUp=>{
+    if(done)return;done=true;
+    const a=norm(inp.value),t=norm(k);const ok=!giveUp&&(a===t||(t.length>5&&lev(a,t)<=1));
+    result(ok,x);
+    document.getElementById("fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+(ok?"Верно!":"Правильно: "+esc(k))+'</b><br><span class="def">'+highlight(x.d,x.k)+'</span></div><div class="row"><button class="btn b-main" id="nx">Дальше →</button></div>';
+    document.getElementById("chk").disabled=true;document.getElementById("skip").disabled=true;
+    const nx=document.getElementById("nx");nx.onclick=start;nx.focus();
+  };
+  document.getElementById("chk").onclick=()=>check(false);
+  document.getElementById("skip").onclick=()=>check(true);
+  inp.onkeydown=e=>{if(e.key==="Enter")check(false)};
+}
+
+function type(){
+  const x=pickSmart(last);last=x.id;
+  P().innerHTML=metaLine(x)+'<p class="q">'+esc(masked(x))+'</p><p class="small">Подсказка по-русски: '+esc(x.ru)+'</p>'+
+   '<input type="text" id="inp" placeholder="термин по-английски" autocomplete="off" autocapitalize="off"><div class="row"><button class="btn b-main" id="chk">Проверить</button><button class="btn b-soft" id="skip">Не знаю</button></div><div id="fb"></div>';
+  const inp=document.getElementById("inp");inp.focus();
+  const canon=s=>norm(s).replace(/^(a|an|the|to) /,"").replace(/\bdept\b/g,"department").replace(/organis/g,"organiz").replace(/labour/g,"labor").replace(/-/g," ");
+  const paren=(x.t.match(/\(([^)]*)\)/)||[])[1]||"";
+  const variants=[x.t,x.t.replace(/\s*\([^)]*\)/,""),paren,x.f||"",(x.f||"").replace(/ department$/i,"")].filter(Boolean).map(canon)
+    .flatMap(v=>[v,v.replace(/ department$/,""),v.replace(/ (managers|room)$/,"")]).filter(v=>v.length>1);
+  let done=false;
+  const check=giveUp=>{
+    if(done)return;
+    const a=canon(inp.value);
+    if(!giveUp&&!a)return;
+    done=true;
+    const ok=!giveUp&&variants.some(v=>a===v||(v.length>5&&lev(a,v)<=1));
+    result(ok,x);
+    document.getElementById("fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+(ok?"Верно!":"Правильно:")+' '+esc(x.t)+'</b>'+(x.f?' ('+esc(x.f)+')':'')+' — '+esc(x.ru)+'<br><span class="small">'+esc(x.e)+'</span></div><div class="row"><button class="btn b-main" id="nx">Дальше →</button></div>';
+    document.getElementById("chk").disabled=true;document.getElementById("skip").disabled=true;
+    const nx=document.getElementById("nx");nx.onclick=start;nx.focus();
+  };
+  document.getElementById("chk").onclick=()=>check(false);
+  document.getElementById("skip").onclick=()=>check(true);
+  inp.onkeydown=e=>{if(e.key==="Enter")check(false)};
+}
+
+function exam(){
+  const set=shuffle(pool()).slice(0,4);
+  P().innerHTML='<h2 style="margin:0 0 4px;font-size:1.2rem">Пробная КМ</h2><p class="small" style="margin-top:0">Дай определение каждому термину на английском — как на КМ. Потом сравни с образцом.</p>'+
+   set.map((x,i)=>'<div class="exam-item"><b class="serif">'+(i+1)+'. '+esc(x.t)+(x.f?' ('+esc(x.f)+')':'')+'</b><textarea id="a'+i+'" placeholder="'+esc(x.t)+' — …"></textarea><div id="r'+i+'"></div></div>').join("")+
+   '<div class="row"><button class="btn b-main" id="fin">Проверить</button></div><div id="tot"></div>';
+  document.getElementById("fin").onclick=()=>{
+    let total=0;
+    set.forEach((x,i)=>{
+      const a=norm(document.getElementById("a"+i).value);
+      const words=a.split(" ");
+      const hit=x.k.filter(k=>{const kk=norm(k);if(a.includes(kk)&&kk.length>2)return true;
+        const stem=kk.slice(0,Math.max(4,kk.length-2));return words.some(w=>kk.length<=3?w===kk:w.startsWith(stem))});
+      const ratio=hit.length/x.k.length;
+      const pts=ratio>=0.6?1:ratio>=0.34?0.5:0;total+=pts;
+      mark(x.id,pts===1);
+      document.getElementById("r"+i).innerHTML='<div class="fb '+(pts===1?"ok":"bad")+'"><b>'+(pts===1?"1 балл":pts?"≈ 0,5 балла — допиши ключевое":"0 баллов")+'</b> · ключевых слов: '+hit.length+'/'+x.k.length+'<br><span class="def">'+highlight(x.d,x.k)+'</span><span class="small">'+esc(x.ru)+'</span></div>';
+    });
+    answered+=4;
+    document.getElementById("fin").disabled=true;
+    document.getElementById("tot").innerHTML='<div class="done"><div class="score">Предварительно: '+String(total).replace(".",",")+' / 4</div><p class="small">Оценка автоматическая — по ключевым словам (выделены жёлтым). Сверь свой ответ с образцом сам.</p><button class="btn b-main" id="again">Ещё вариант</button></div>';
+    document.getElementById("again").onclick=exam;
+  };
+}
+
+function list(){
+  P().innerHTML='<p class="small" style="margin-top:0">Жёлтым выделены ключевые слова — именно их стоит упомянуть в ответе.</p>'+
+   SECTIONS.map((s,si)=>active.has(si)?'<div class="list-sec"><h3>'+esc(s.toUpperCase())+'</h3>'+
+    T.filter(x=>x.s===si).map(x=>{const b=getB(x.id);const lab=b>=3?"✓ выучено":b>=1?"в процессе":b===0?"трудное":"";
+     return '<div class="li"><span class="box-badge">'+lab+'</span><b>'+esc(x.t)+'</b>'+(x.f?' ('+esc(x.f)+')':'')+' — '+esc(x.ru)+'<div class="def" style="margin:4px 0">'+highlight(x.d,x.k)+'</div><div class="small">💡 '+esc(x.e)+'</div></div>'}).join("")+'</div>':"").join("");
+}
+
+renderChips();renderModes();renderProgress();start();
+</script>
+</body>
+</html>
